@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שורת המחץ | שובר מחסומי כתיבה</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --bg: #f9f9fb;
+            --text: #2d3436;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { color: var(--primary); margin-bottom: 10px; }
+        .challenge-box {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            background-color: #f0f0ff;
+        }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+        button:hover { background-color: #a29bfe; transform: scale(1.05); }
+        textarea {
+            width: 100%;
+            height: 200px;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            resize: none;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✍️ שורת המחץ</h1>
+        <p>תקוע? הנה האתגר שלך לרגע זה:</p>
+        
+        <div class="challenge-box" id="challengeDisplay">
+            לחץ על הכפתור כדי להתחיל...
+        </div>
+
+        <button onclick="generateChallenge()">תביא אתגר חדש!</button>
+
+        <textarea placeholder="התחל לכתוב כאן... (הטקסט לא נשמר ברענון הדף)"></textarea>
+    </div>
+
+    <script>
+        const challenges = [
+            "כתוב סצנה שמתרחשת במעלית תקועה, בלי להשתמש במילה 'פחד'.",
+            "תאר חפץ יומיומי (כמו מזלג) כאילו הוא טכנולוגיה חייזרית מוזרה.",
+            "כתוב דיאלוג בין אדם שמאמין בניסים לבין מישהו שמאמין רק במספרים.",
+            "התחל סיפור במשפט: 'זה היה היום שבו הצל שלי החליט ללכת לכיוון אחר'.",
+            "כתוב שיר קצר בן 4 שורות על ריח של גשם ראשון.",
+            "תאר דמות שקנתה בטעות כרטיס טיסה ליעד שלא קיים במפה.",
+            "כתוב מכתב פרידה מהמקרר שלך.",
+            "נסה לכתוב פסקה שלמה בלי להשתמש באות 'י'.",
+            "תאר ריב בין שני אנשים בלחש בתוך ספרייה."
+        ];
+
+        function generateChallenge() {
+            const display = document.getElementById('challengeDisplay');
+            const randomIndex = Math.floor(Math.random() * challenges.length);
+            
+            // הוספת אפקט של "טעינה" קטנה
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerText = challenges[randomIndex];
+                display.style.opacity = 1;
+            }, 200);
+        }
+    </script>
+</body>
+</html>
